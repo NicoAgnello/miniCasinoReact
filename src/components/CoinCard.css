@@ -1,0 +1,87 @@
+.reel {
+  position: relative;
+  width: 130px;
+  background: linear-gradient(180deg, #0d1117 0%, #1a1f2e 50%, #0d1117 100%);
+  border: 3px solid #b8860b;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px #fbbf24,
+    0 0 20px rgba(251, 191, 36, 0.35),
+    inset 0 0 30px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* líneas rojas de referencia — clásico tragamonedas */
+.reel::before,
+.reel::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 2;
+}
+
+.reel::before {
+  top: calc(50% - 40px);
+}
+
+.reel::after {
+  top: calc(50% + 38px);
+}
+
+/* brillo superior (efecto vidrio) */
+.reel::before {
+  content: "";
+}
+
+.reel-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, transparent 100%);
+  border-radius: 10px 10px 0 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.reel p {
+  font-size: 4.5rem;
+  line-height: 1;
+  text-align: center;
+  padding: 28px 0;
+  user-select: none;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 640px) {
+  .reel {
+    width: 110px;
+  }
+
+  .reel p {
+    font-size: 3.5rem;
+    padding: 20px 0;
+  }
+}
+
+@keyframes slot-spin {
+  0%   { transform: translateY(-320%); filter: blur(5px); }
+  15%  { transform: translateY(25%);   filter: blur(4px); }
+  30%  { transform: translateY(-70%);  filter: blur(3px); }
+  50%  { transform: translateY(35%);   filter: blur(2px); }
+  70%  { transform: translateY(-22%);  filter: blur(1px); }
+  85%  { transform: translateY(9%);    filter: blur(0.5px); }
+  95%  { transform: translateY(-4%);   filter: blur(0); }
+  100% { transform: translateY(0);     filter: blur(0); }
+}
+
+.reel p.spinning {
+  animation: slot-spin 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}

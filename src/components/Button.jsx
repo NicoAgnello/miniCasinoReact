@@ -1,7 +1,9 @@
-const Button = () => {
+import "./Button.css";
+
+const Button = ({onGirar}) => {
   return (
-    <div>
-      <button>Girar!</button>
+    <div className="spin-wrapper">
+      <button onClick={onGirar} className="spin-btn">¡Girar!</button>
     </div>
   );
 };
